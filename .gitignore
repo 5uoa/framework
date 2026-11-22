@@ -1,0 +1,32 @@
+# ============================================
+# xf - Git 忽略规则（仅保留项目内实际存在的项）
+# ============================================
+
+# --- Python 字节码 ---
+__pycache__/
+*.py[cod]
+
+# --- 环境变量与密钥（严禁提交）---
+.env
+.env.*
+!.env.example
+
+# --- 日志 ---
+*.log
+
+# --- Node / 前端依赖与构建产物 ---
+node_modules/
+dist/
+
+# Local cleanup snapshots can contain sensitive pre-cleanup data.
+_cleanup_backup_*/
+.nuxt/
+.output/
+
+# --- 本地参考快照与命令误生成文件 ---
+xframework-main/
+/$null
+
+# --- 本地上传/媒体数据 ---
+data/media/
+site/storage/
