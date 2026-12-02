@@ -87,10 +87,10 @@ front-site/
 
 | 类型 | 规范 | 示例 |
 |---|---|---|
-| 页面文件 | 小写 kebab-case，全英文 | `oem-odm.vue`、`quality-compliance.vue` |
+| 页面文件 | 小写 kebab-case，全英文 | `services.vue`、`solutions.vue` |
 | 动态路由 | 语义化 slug | `products/[slug].vue` |
 | 组件 | PascalCase | `ProductCard.vue`、`SiteHeader.vue` |
-| composable | camelCase + `use` 前缀 | `useApi.ts`、`useInquiryForm.ts` |
+| composable | camelCase + `use` 前缀 | `useApi.ts`、`useContactForm.ts` |
 | 工具函数 | camelCase | `formatDate.ts` |
 | CSS 类名 | kebab-case，BEM 风格可选 | `.product-card`、`.section-title` |
 | 常量 | UPPER_SNAKE_CASE | `MAX_UPLOAD_SIZE` |
@@ -106,7 +106,7 @@ export default defineNuxtConfig({
   site: {
     url: process.env.SITE_URL,
     name: '[Brand]',
-    description: '925 silver jewelry OEM/ODM manufacturer and wholesale supplier.',
+    description: '[Site description from PRD]',
     defaultLocale: 'en'
   },
 
@@ -157,7 +157,7 @@ export default defineNuxtConfig({
 
 1. 路由文件名小写、英文、短横线分隔，禁止中文、下划线、驼峰。
 2. 层级不超过 3 级：`/products/[slug]` 合规，`/category/product/type/detail` 不合规。
-3. 动态路由必须语义化 slug，禁止纯 id（`/products/silver-ring-001` 而非 `/products?id=1001`）。
+3. 动态路由必须语义化 slug，禁止纯 id（`/products/example-product` 而非 `/products?id=1001`）。
 4. 全站 canonical 对齐主域名，统一 `https` 与 `www` / 非 `www`，不产生两套收录入口。
 5. 分页 URL 用查询参数（`?page=2`），输出 `rel="prev"` / `rel="next"`，分页页 canonical 指向列表首页。
 6. 站内跳转一律 `<NuxtLink to="...">`，最终渲染为 `<a href>`；禁止只用 `@click` 跳转。
@@ -203,7 +203,7 @@ useSchemaOrg([
 | title | 20–55 字符，核心关键词前置，后缀统一 `\| [Brand]`；每页独立，禁止全站复用 |
 | description | 80–140 字符，自然描述，禁止堆词 |
 | H1 | 每页唯一，位于主体头部 |
-| 结构化数据 | 首页 `defineWebSite`、产品页 `defineProduct`、文章页 `defineArticle`、其余 `defineWebPage`；产品页不输出公开价格，`offers` 用 Inquiry Required 口径 |
+| 结构化数据 | 首页 `defineWebSite`、产品页 `defineProduct`、文章页 `defineArticle`、其余 `defineWebPage`；字段必须与页面实际公开信息一致，禁止虚构价格、库存、评分或评论 |
 | 收录控制 | 需收录页 `robots: 'index,follow'`；后台/预览/404 页 `noindex,nofollow` |
 | sitemap / robots | 由 `@nuxtjs/seo` 自动生成，不在页面内手写 |
 
@@ -239,10 +239,10 @@ const { data: products } = await useAsyncData('products', () =>
 
 ```vue
 <!-- 首屏大图 -->
-<NuxtImg src="/images/hero.webp" alt="Silver jewelry production line" width="1920" height="800" />
+<NuxtImg src="/images/hero.webp" alt="首页主视觉：具体画面描述" width="1920" height="800" />
 
 <!-- 非首屏 -->
-<NuxtImg src="/images/case.webp" alt="Custom silver ring sample" width="600" height="400" loading="lazy" />
+<NuxtImg src="/images/case.webp" alt="内容卡片：具体画面描述" width="600" height="400" loading="lazy" />
 ```
 
 ## 12. 样式与 CWV 规范
@@ -267,12 +267,11 @@ if (event) setResponseStatus(event, 404)
 </script>
 ```
 
-## 14. 本站（925 银饰 B2B）硬性约束
+## 14. 业务与交互通用约束
 
-- 询盘制站点：不实现购物车、结账、在线支付、公开注册登录、公开价格。
-- 界面文案与页面内容为英文；代码注释中文。
+- 站点行业、目标用户、语言、交易模式、CTA 与公开信息范围必须以 `2.PRD.md` 和 `3.WBS.json` 为准，不在本规范中预设商业模式。
 - 未知业务事实（品牌名、年限、产能、认证、客户名）一律保留 `【待我方确认】` 或 `[placeholder:...]`，禁止编造。
-- 主 CTA 统一指向询盘表单或 Contact 页，并带来源参数。
+- 主 CTA 统一指向 PRD 指定的目标，并按需携带来源参数。
 - 表单提交必须有三态（提交中 / 成功 / 失败），失败保留已填内容。
 
 ## 15. 执行步骤（严格按顺序）
